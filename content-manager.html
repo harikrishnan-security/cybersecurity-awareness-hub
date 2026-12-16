@@ -1,1 +1,436 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content preparation | Cybersecurity Hub</title><style>body{font:16px Segoe UI,Arial,sans-serif;max-width:760px;margin:30px auto;padding:0 20px;background:#f5f8fc;color:#14243b}label{display:block;font-weight:650;margin:16px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #9baec1;border-radius:8px;box-sizing:border-box;font:inherit}textarea{min-height:110px}button{margin:20px 10px 0 0;background:#086d86;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer}.note{background:#e6f3f8;padding:14px;border-radius:8px}button:focus-visible,input:focus-visible{outline:3px solid orange}</style></head><body><h1>Prepare awareness content</h1><p class="note">Local preparation tool only. No login, upload, GitHub integration, or publication occurs here. Export and review the JSON before committing approved content.</p><form id="form"><label for="title">Title</label><input id="title" maxlength="160" required><label for="category">Category</label><select id="category"><option>Awareness</option><option>Cyber News</option><option>Security Alerts</option><option>Security Tips</option></select><label for="summary">Employee-friendly summary</label><textarea id="summary" maxlength="1000" required></textarea><label for="url">Source URL (optional; HTTPS only)</label><input id="url" type="url" placeholder="https://..."><button>Add to local queue</button></form><p id="count" aria-live="polite">0 items prepared</p><button id="export" type="button">Export content.json</button><button id="clear" type="button">Clear local queue</button><script>const items=[],form=document.getElementById('form'),count=document.getElementById('count');form.addEventListener('submit',e=>{e.preventDefault();const url=document.getElementById('url').value.trim();if(url&&!url.startsWith('https://')){alert('Use an HTTPS URL');return}items.push({title:document.getElementById('title').value.trim(),category:document.getElementById('category').value,summary:document.getElementById('summary').value.trim(),url});count.textContent=items.length+' items prepared';form.reset()});document.getElementById('export').addEventListener('click',()=>{if(!items.length){alert('Add an article first');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.download='content.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});document.getElementById('clear').addEventListener('click',()=>{items.length=0;count.textContent='0 items prepared'});</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cybersecurity Hub - Content Manager</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f8fc;
+    color: #14243b;
+    margin: 0;
+    padding: 30px 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.header {
+    background: #101b30;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.header p {
+    color: #cbd8e6;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b7c7d8;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    background: #087b98;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 18px;
+    margin-right: 8px;
+}
+
+button:hover {
+    background: #065c73;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f2aa38;
+    outline-offset: 2px;
+}
+
+.info {
+    background: #e8f4fa;
+    padding: 15px;
+    border-left: 4px solid #087b98;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.item {
+    padding: 12px;
+    border-bottom: 1px solid #e0e7ef;
+}
+
+.item strong {
+    display: block;
+}
+
+.small {
+    color: #52677e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Cybersecurity Hub</h1>
+
+        <p>Awareness Articles & News Management</p>
+
+    </div>
+
+    <div class="info">
+
+        <strong>Content Preparation</strong>
+
+        <p>
+        Prepare awareness articles, cybersecurity news,
+        and PDF document references.
+        </p>
+
+        <p>
+        This page does not upload files directly to GitHub.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Add New Content</h2>
+
+        <form id="articleForm">
+
+            <label for="title">Article Title</label>
+
+            <input
+                type="text"
+                id="title"
+                maxlength="160"
+                placeholder="Enter article title"
+                required
+            >
+
+            <label for="category">Category</label>
+
+            <select id="category">
+
+                <option>Awareness</option>
+
+                <option>Cyber News</option>
+
+                <option>Security Alerts</option>
+
+                <option>Security Tips</option>
+
+            </select>
+
+            <label for="summary">Article Summary</label>
+
+            <textarea
+                id="summary"
+                maxlength="1000"
+                placeholder="Enter an employee-friendly summary"
+                required
+            ></textarea>
+
+            <label for="document">
+                Upload / Select Awareness PDF
+            </label>
+
+            <input
+                type="file"
+                id="document"
+                accept=".pdf,application/pdf"
+            >
+
+            <p class="small">
+                PDF files must be uploaded separately
+                into the documents folder in GitHub.
+            </p>
+
+            <label for="source">
+                Cybersecurity News Source URL
+            </label>
+
+            <input
+                type="url"
+                id="source"
+                placeholder="https://example.com/security-news"
+            >
+
+            <button type="submit">
+                Add Article
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Prepared Articles</h2>
+
+        <p id="articleCount">0 articles prepared</p>
+
+        <div id="articleList"></div>
+
+        <button
+            type="button"
+            id="exportButton"
+        >
+            Export content.json
+        </button>
+
+        <button
+            type="button"
+            id="clearButton"
+        >
+            Clear Articles
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const articles = [];
+
+const form = document.getElementById("articleForm");
+
+const articleList = document.getElementById("articleList");
+
+const articleCount = document.getElementById("articleCount");
+
+
+function displayArticles() {
+
+    articleList.replaceChildren();
+
+    articles.forEach(function(article) {
+
+        const item = document.createElement("div");
+
+        item.className = "item";
+
+        const title = document.createElement("strong");
+
+        title.textContent = article.title;
+
+        const category = document.createElement("span");
+
+        category.textContent = article.category;
+
+        item.appendChild(title);
+
+        item.appendChild(category);
+
+        if (article.document) {
+
+            const documentInfo = document.createElement("p");
+
+            documentInfo.className = "small";
+
+            documentInfo.textContent =
+                "PDF: " + article.document;
+
+            item.appendChild(documentInfo);
+
+        }
+
+        articleList.appendChild(item);
+
+    });
+
+    articleCount.textContent =
+        articles.length + " articles prepared";
+
+}
+
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title =
+        document.getElementById("title").value.trim();
+
+    const category =
+        document.getElementById("category").value;
+
+    const summary =
+        document.getElementById("summary").value.trim();
+
+    const source =
+        document.getElementById("source").value.trim();
+
+    const file =
+        document.getElementById("document").files[0];
+
+    if (!title || !summary) {
+        alert("Please enter a title and summary.");
+        return;
+    }
+
+    if (source && !source.startsWith("https://")) {
+        alert("Please use an HTTPS source URL.");
+        return;
+    }
+
+    let documentPath = "";
+
+    if (file) {
+
+        const validName =
+            /^[a-zA-Z0-9_.-]+\.pdf$/i.test(file.name);
+
+        if (!validName) {
+
+            alert(
+                "Please use a simple PDF filename, " +
+                "such as phishing-awareness.pdf"
+            );
+
+            return;
+
+        }
+
+        documentPath = "documents/" + file.name;
+
+    }
+
+    const article = {
+
+        title: title,
+
+        category: category,
+
+        summary: summary,
+
+        url: source,
+
+        document: documentPath
+
+    };
+
+    articles.push(article);
+
+    displayArticles();
+
+    form.reset();
+
+    alert("Article added to the local queue.");
+
+});
+
+
+document.getElementById("exportButton")
+.addEventListener("click", function() {
+
+    if (articles.length === 0) {
+
+        alert("Please add an article first.");
+
+        return;
+
+    }
+
+    const jsonData = JSON.stringify(
+        articles,
+        null,
+        2
+    );
+
+    const blob = new Blob(
+        [jsonData],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = "content.json";
+
+    link.click();
+
+    setTimeout(function() {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+});
+
+
+document.getElementById("clearButton")
+.addEventListener("click", function() {
+
+    articles.length = 0;
+
+    displayArticles();
+
+});
+
+</script>
+
+</body>
+</html>
