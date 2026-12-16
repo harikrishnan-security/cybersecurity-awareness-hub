@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "title": "Awarness Impersonation in Microsoft Teams chats",
+    "category": "Awareness",
+    "summary": "Cybercriminals are always looking for small openings. One way they may try to trick you is by using a familiar name in Microsoft Teams, for example, the name of a colleague, manager, or someone in leadership.\n\nA recent situation showed that an external Teams user can appear with a display name that looks very similar to the name of an internal Stahl employee.\n\nNo security breach occurred, but it is an important warning: a familiar name is not proof of identity.\n\nThis type of impersonation can be used for social engineering. Someone may try to create pressure, confusion, or urgency so that you share information, send documents, approve something, or take action without checking first.",
+    "url": "",
+    "document": "documents/Phising-Awarness.pdf"
+  }
+]
